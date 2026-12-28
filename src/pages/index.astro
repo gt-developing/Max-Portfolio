@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import planeta from '../assets/arte/planeta-hero.jpg';
+import taberna from '../assets/proyectos/taberna.png';
+import petrova from '../assets/arte/petrova.jpg';
+const puertas = [
+  { href: '/software', titulo: 'Software', texto: 'Aplicaciones y sitios web.', img: taberna },
+  { href: '/arte', titulo: 'Arte 3D', texto: 'Animaciones y escenas en Blender.', img: petrova },
+];
+---
+<Base titulo="Max · Software y animación 3D">
+  <section class="relative flex min-h-[55vh] items-center overflow-hidden">
+    <Image src={planeta} alt="" loading="eager" class="absolute right-0 h-full w-auto max-w-none opacity-60 [mask-image:radial-gradient(closest-side,black_70%,transparent)]" />
+    <div class="relative max-w-xl">
+      <h1 class="text-5xl font-bold text-white sm:text-6xl">Hola, soy Max</h1>
+      <p class="mt-4 text-lg">Desarrollo software y creo animaciones 3D en Blender.</p>
+    </div>
+  </section>
+  <div class="grid gap-6 md:grid-cols-2">
+    {puertas.map((p) => (
+      <a href={p.href} class="group relative overflow-hidden rounded-2xl border border-white/10">
+        <Image src={p.img} alt="" width={800} class="aspect-4/3 w-full object-cover opacity-60 transition group-hover:scale-105" />
+        <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-slate-950 p-6 pt-16">
+          <h2 class="text-3xl font-bold text-white">{p.titulo} →</h2>
+          <p>{p.texto}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

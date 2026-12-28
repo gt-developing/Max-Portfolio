@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Proyecto from '../components/Proyecto.astro';
+const todos = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const grupos = [
+  ['Destacados', todos.filter((p) => p.data.destacado)],
+  ['Anteriores', todos.filter((p) => !p.data.destacado)],
+] as const;
+const skills = ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Astro', 'Tailwind', 'Node.js', 'Python', 'Firebase', 'MySQL', 'Sass', 'Git', 'Bash'];
+---
+<Base titulo="Software · Max">
+  <h1 class="mt-10 text-4xl font-bold text-white">Desarrollo de software</h1>
+  {grupos.map(([nombre, lista]) => (
+    <section class="mt-12">
+      <h2 class="mb-5 text-2xl font-semibold text-white">{nombre}</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{lista.map((p) => <Proyecto proyecto={p} />)}</div>
+    </section>
+  ))}
+  <section class="mt-16">
+    <h2 class="mb-5 text-2xl font-semibold text-white">Tecnologías</h2>
+    <ul class="flex flex-wrap gap-2">{skills.map((s) => <li class="rounded-full border border-white/15 px-4 py-1.5 text-sm">{s}</li>)}</ul>
+  </section>
+</Base>

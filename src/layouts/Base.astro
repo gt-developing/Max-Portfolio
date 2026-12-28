@@ -1,0 +1,38 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props { titulo: string; descripcion?: string }
+const { titulo, descripcion = 'Portfolio de Max: desarrollo de software y animación 3D en Blender.' } = Astro.props;
+const nav = [['/software', 'Software'], ['/arte', 'Arte 3D'], ['#contacto', 'Contacto']] as const;
+---
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{titulo}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5">
+      <a href="/" class="font-semibold text-white">Alexis Maximiliano</a>
+      <nav class="flex gap-5 text-sm">
+        {nav.map(([href, texto]) => (
+          <a href={href} class="hover:text-white" aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{texto}</a>
+        ))}
+      </nav>
+    </header>
+    <main class="mx-auto max-w-6xl px-5"><slot /></main>
+    <footer id="contacto" class="mx-auto mt-24 max-w-6xl border-t border-white/10 px-5 py-12">
+      <h2 class="text-2xl font-bold text-white">¿Trabajamos juntos?</h2>
+      <div class="mt-4 flex flex-wrap gap-5 text-sm">
+        <a class="hover:text-white" href="mailto:balexismaximiliano@gmail.com">Correo</a>
+        <a class="hover:text-white" href="https://github.com/gt-developing" target="_blank" rel="noopener">GitHub</a>
+        <a class="hover:text-white" href="https://www.instagram.com/max_gtdev/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </footer>
+  </body>
+</html>

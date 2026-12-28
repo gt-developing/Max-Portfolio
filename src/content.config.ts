@@ -1,0 +1,33 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const proyectos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/proyectos' }),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      resumen: z.string(),
+      anio: z.number().optional(),
+      orden: z.number(),
+      destacado: z.boolean().default(false),
+      imagen: image().optional(),
+      demo: z.url().optional(),
+      github: z.url().optional(),
+      tags: z.array(z.string()),
+    }),
+});
+
+const arte = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/arte' }),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      descripcion: z.string(),
+      orden: z.number(),
+      imagen: image(),
+      video: z.string().optional(), // ruta a un .mp4 en /public
+    }),
+});
+
+export const collections = { proyectos, arte };

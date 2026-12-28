@@ -1,35 +1,23 @@
 {
-  "name": "myapp",
-  "private": true,
-  "version": "0.0.0",
+  "name": "max-portfolio",
   "type": "module",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@nextui-org/dropdown": "^2.1.25",
-    "@nextui-org/system": "^2.2.1",
-    "@nextui-org/theme": "^2.2.5",
-    "@splinetool/react-spline": "^3.1.0",
-    "@splinetool/runtime": "^1.5.5",
-    "@types/react-router-dom": "^5.3.3",
-    "framer-motion": "^11.2.10",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^5.2.1",
-    "react-router-dom": "^6.23.1"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@types/react": "^18.2.66",
-    "@types/react-dom": "^18.2.22",
-    "@vitejs/plugin-react": "^4.2.1",
-    "eslint": "^8.57.0",
-    "eslint-plugin-react": "^7.34.1",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.6",
-    "vite": "^5.2.0"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }
