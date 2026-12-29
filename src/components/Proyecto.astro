@@ -1,22 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
-interface Props { proyecto: CollectionEntry<'proyectos'> }
+interface Props { proyecto: CollectionEntry<'proyectos'>; numero: number; grande?: boolean }
+const { numero, grande = false } = Astro.props;
 const { titulo, resumen, anio, imagen, demo, github, tags } = Astro.props.proyecto.data;
 const { Content } = await render(Astro.props.proyecto);
+const n = String(numero).padStart(2, '0');
 ---
-<article class="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-  {imagen
-    ? <Image src={imagen} alt={`Vista previa de ${titulo}`} width={640} class="aspect-video w-full object-cover object-top" />
-    : <div class="grid aspect-video place-items-center bg-linear-to-br from-sky-950 to-slate-900 text-2xl font-bold text-sky-200">{titulo}</div>}
-  <div class="flex flex-1 flex-col gap-3 p-5">
-    <h3 class="text-lg font-semibold text-white">{titulo} {anio && <span class="text-sm font-normal text-slate-400">· {anio}</span>}</h3>
-    <p>{resumen}</p>
-    <div class="text-sm text-slate-400"><Content /></div>
-    <ul class="flex flex-wrap gap-2 text-xs">{tags.map((t) => <li class="rounded-full bg-white/10 px-2.5 py-1">{t}</li>)}</ul>
-    <div class="mt-auto flex gap-4 text-sm text-sky-300">
-      {demo && <a href={demo} target="_blank" rel="noopener">Ver sitio ↗</a>}
-      {github && <a href={github} target="_blank" rel="noopener">Código ↗</a>}
+<article class:list={['group flex flex-col rounded-3xl border-2 border-tinta p-4 transition hover:-translate-y-1 hover:shadow-[8px_8px_0_var(--color-cobalto)]', grande && 'md:col-span-2 md:grid md:grid-cols-2 md:gap-6']}>
+  <div class="overflow-hidden rounded-2xl bg-cobalto">
+    {imagen
+      ? <Image src={imagen} alt={`Vista previa de ${titulo}`} width={900} class="aspect-video h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+      : <div class="grid aspect-video h-full place-items-center font-titulo text-4xl font-extrabold text-papel">LSM</div>}
+  </div>
+  <div class="flex flex-1 flex-col gap-3 pt-4">
+    <p class="flex justify-between text-sm font-bold"><span class="rounded-full bg-cobalto px-3 py-0.5 text-white">Misión {n}</span>{anio && <span>{anio}</span>}</p>
+    <h3 class="font-titulo text-xl font-extrabold">{titulo}</h3>
+    <p class="font-bold">{resumen}</p>
+    <div class="text-sm"><Content /></div>
+    <ul class="flex flex-wrap gap-2 text-xs font-bold">{tags.map((t) => <li class="rounded-full border border-tinta px-3 py-1">#{t}</li>)}</ul>
+    <div class="mt-auto flex gap-3 font-bold">
+      {demo && <a href={demo} target="_blank" rel="noopener" class="underline decoration-cobalto decoration-4">Ver sitio ↗</a>}
+      {github && <a href={github} target="_blank" rel="noopener" class="underline decoration-cobalto decoration-4">Código ↗</a>}
     </div>
   </div>
 </article>

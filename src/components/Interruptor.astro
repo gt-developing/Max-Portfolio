@@ -1,0 +1,11 @@
+---
+interface Props { mundo: 'web' | 'art' }
+const { mundo } = Astro.props;
+---
+<nav aria-label="Cambiar de mundo" class="fixed top-3 left-1/2 z-50 -translate-x-1/2">
+  <div class:list={['relative grid grid-cols-2 rounded-full border-2 p-1 font-titulo text-sm shadow-lg', mundo === 'web' ? 'border-tinta bg-papel' : 'border-crema bg-noche']}>
+    <span transition:name="perilla" class:list={['absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-full', mundo === 'web' ? 'left-1 bg-cobalto' : 'left-1/2 bg-brasa']}></span>
+    <a href="/" aria-current={mundo === 'web' ? 'page' : undefined} class:list={['relative px-7 py-2 text-center', mundo === 'web' ? 'text-white' : 'text-crema']}>Web</a>
+    <a href="/arte" aria-current={mundo === 'art' ? 'page' : undefined} class:list={['relative px-7 py-2 text-center', mundo === 'art' ? 'text-noche' : 'text-tinta']}>Art</a>
+  </div>
+</nav>

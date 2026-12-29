@@ -1,3 +1,39 @@
 @import "tailwindcss";
-body { @apply bg-slate-950 text-slate-200 antialiased; }
-:focus-visible { @apply outline-2 outline-offset-4 outline-sky-400; }
+
+@theme {
+  --font-titulo: "Unbounded", sans-serif;
+  --font-texto: "Quicksand", sans-serif;
+  --font-pincel: "Rock Salt", cursive;
+  --color-papel: #f1efe9;
+  --color-tinta: #17171a;
+  --color-cobalto: #2340ff;
+  --color-noche: #0b0720;
+  --color-brasa: #ff7a59;
+  --color-crema: #fff1dc;
+}
+
+body { font-family: var(--font-texto); transition: background-color .4s; }
+body[data-mundo="web"] { @apply bg-papel text-tinta; }
+body[data-mundo="art"] { @apply bg-noche text-crema; }
+:focus-visible { outline: 3px solid var(--color-brasa); outline-offset: 3px; }
+
+/* El cambio de mundo se abre como una escotilla desde el interruptor */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: escotilla .8s cubic-bezier(.7,0,.2,1); }
+@keyframes escotilla { from { clip-path: circle(0 at 50% 2.5rem); } to { clip-path: circle(150% at 50% 2.5rem); } }
+
+.orbita { animation: girar 40s linear infinite; transform-origin: center; }
+.flota { animation: flotar 7s ease-in-out infinite; }
+@keyframes girar { to { rotate: 360deg; } }
+@keyframes flotar { 50% { translate: 0 -18px; } }
+
+@supports (animation-timeline: view()) {
+  .portal { animation: abrir linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+  .hundir { animation: bajar linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
+}
+@keyframes abrir { from { clip-path: circle(18% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes bajar { to { translate: 0 120px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-new(root) { animation: none !important; transition: none !important; }
+}

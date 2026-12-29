@@ -1,10 +1,15 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import '@fontsource/unbounded/500.css';
+import '@fontsource/unbounded/800.css';
+import '@fontsource/quicksand/500.css';
+import '@fontsource/quicksand/700.css';
+import '@fontsource/rock-salt/400.css';
 import '../styles/global.css';
+import Interruptor from '../components/Interruptor.astro';
 
-interface Props { titulo: string; descripcion?: string }
-const { titulo, descripcion = 'Portfolio de Max: desarrollo de software y animación 3D en Blender.' } = Astro.props;
-const nav = [['/software', 'Software'], ['/arte', 'Arte 3D'], ['#contacto', 'Contacto']] as const;
+interface Props { titulo: string; mundo: 'web' | 'art'; descripcion?: string }
+const { titulo, mundo, descripcion = 'Portfolio de Max: desarrollo web y animación 3D en Blender.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="es" class="scroll-smooth">
@@ -16,22 +21,15 @@ const nav = [['/software', 'Software'], ['/arte', 'Arte 3D'], ['#contacto', 'Con
     <title>{titulo}</title>
     <ClientRouter />
   </head>
-  <body>
-    <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5">
-      <a href="/" class="font-semibold text-white">Alexis Maximiliano</a>
-      <nav class="flex gap-5 text-sm">
-        {nav.map(([href, texto]) => (
-          <a href={href} class="hover:text-white" aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{texto}</a>
+  <body data-mundo={mundo} class="overflow-x-clip">
+    <Interruptor mundo={mundo} />
+    <slot />
+    <footer id="contacto" class:list={['px-5 py-16 text-center', mundo === 'web' ? 'bg-tinta text-papel' : 'bg-noche']}>
+      <h2 class:list={[mundo === 'web' ? 'font-titulo text-3xl font-extrabold' : 'font-pincel text-2xl leading-loose']}>{mundo === 'web' ? '¿Construimos algo?' : 'envía una señal'}</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3 font-bold">
+        {[['Correo', 'mailto:balexismaximiliano@gmail.com'], ['GitHub', 'https://github.com/gt-developing'], ['Instagram', 'https://www.instagram.com/max_gtdev/']].map(([t, h]) => (
+          <a href={h} target="_blank" rel="noopener" class="rounded-full border-2 border-current px-5 py-2 hover:bg-white/10">{t}</a>
         ))}
-      </nav>
-    </header>
-    <main class="mx-auto max-w-6xl px-5"><slot /></main>
-    <footer id="contacto" class="mx-auto mt-24 max-w-6xl border-t border-white/10 px-5 py-12">
-      <h2 class="text-2xl font-bold text-white">¿Trabajamos juntos?</h2>
-      <div class="mt-4 flex flex-wrap gap-5 text-sm">
-        <a class="hover:text-white" href="mailto:balexismaximiliano@gmail.com">Correo</a>
-        <a class="hover:text-white" href="https://github.com/gt-developing" target="_blank" rel="noopener">GitHub</a>
-        <a class="hover:text-white" href="https://www.instagram.com/max_gtdev/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </footer>
   </body>
