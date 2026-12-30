@@ -27,11 +27,11 @@ const { titulo, mundo, descripcion = 'Portfolio de Max: desarrollo web y animaci
   <body data-mundo={mundo} class="overflow-x-clip">
     <Interruptor mundo={mundo} />
     <slot />
-    <footer id="contacto" class:list={['px-5 py-16 text-center', mundo === 'web' ? 'bg-tinta text-papel' : 'bg-noche']}>
+    <footer id="contacto" class:list={['px-5 py-16 text-center', mundo === 'web' ? 'bg-tinta text-papel' : 'mx-auto mt-20 max-w-6xl border-t-4 border-double border-noche font-serif']}>
       <h2 class:list={[mundo === 'web' ? 'font-titulo text-3xl font-extrabold' : 'font-serif text-3xl']}>{mundo === 'web' ? '¿Construimos algo?' : 'Contacto'}</h2>
       <div class="mt-6 flex flex-wrap justify-center gap-3 font-bold">
         {[['Correo', 'mailto:balexismaximiliano@gmail.com'], ['GitHub', 'https://github.com/gt-developing'], ['Instagram', 'https://www.instagram.com/max_gtdev/']].map(([t, h]) => (
-          <a href={h} target="_blank" rel="noopener" class="rounded-full border-2 border-current px-5 py-2 hover:bg-white/10">{t}</a>
+          <a href={h} target="_blank" rel="noopener" class="rounded-full border-2 border-current px-5 py-2 hover:bg-current/10">{t}</a>
         ))}
       </div>
     </footer>

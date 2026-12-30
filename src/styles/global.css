@@ -10,12 +10,18 @@
   --color-cobalto: #2340ff;
   --color-noche: #0b0720;
   --color-brasa: #ff7a59;
+  --color-teja: #b23e27;
+  --color-crema-papel: #f4e6cc;
   --color-crema: #fff1dc;
 }
 
 body { font-family: var(--font-texto); transition: background-color .4s; }
 body[data-mundo="web"] { @apply bg-papel text-tinta; }
-body[data-mundo="art"] { @apply bg-noche text-crema; }
+body[data-mundo="art"] {
+  @apply bg-crema-papel text-noche;
+  /* grano de papel */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
 :focus-visible { outline: 3px solid var(--color-brasa); outline-offset: 3px; }
 
 /* El cambio de mundo se abre como una escotilla desde el interruptor */

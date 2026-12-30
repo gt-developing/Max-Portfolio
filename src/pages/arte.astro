@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -10,48 +11,61 @@ const menu = [
   { titulo: 'Desarrollo', enlaces: [['proyectos web', '/']] },
   { titulo: 'Contacto', enlaces: [['correo', 'mailto:balexismaximiliano@gmail.com'], ['instagram', 'https://www.instagram.com/max_gtdev/']] },
 ];
+// Tu arte: basta con guardar estos archivos en public/arte/
+const propio = (nombre: string) => (existsSync(`./public/arte/${nombre}.webp`) ? `/arte/${nombre}.webp` : undefined);
+const fondo = propio('fondo');
+const adorno = propio('adorno');
+const tipos = { recreacion: 'Recreación', original: 'Original' };
 const esVideo = (ruta: string) => /\.(webm|mp4)$/i.test(ruta);
 ---
 <Base titulo="Max · Arte 3D" mundo="art" descripcion="Animaciones y escenas 3D de Max hechas en Blender.">
-  <!-- El fondo de la cabecera es public/arte/fondo.svg -->
-  <div class="bg-[url(/arte/fondo.svg)] bg-cover bg-center font-serif">
-    <div class="mx-auto max-w-6xl px-5 pt-20">
-      <header class="flex flex-wrap items-end justify-between gap-6 border-b border-crema/50 pb-4">
-        <a href="/arte" class="text-3xl font-semibold">max<span class="font-normal italic text-brasa"> · estudio 3D</span></a>
-        <nav class="flex gap-7 sm:gap-10">
-          {menu.map((m) => (
-            <div>
-              <p class="text-lg [font-variant:small-caps]">{m.titulo}</p>
-              {m.enlaces.map(([t, h]) => <a href={h} class="block text-sm italic opacity-80 hover:text-brasa">{t}</a>)}
-            </div>
-          ))}
-        </nav>
-      </header>
-      <div class="relative border-b border-crema/50 pt-14 pb-6">
-        <h1 class="text-[clamp(4rem,17vw,10rem)] leading-none">Port<i>folio</i></h1>
-        <svg viewBox="0 0 400 120" fill="none" class="pointer-events-none absolute -bottom-6 left-[20%] w-3/4 max-w-xl text-brasa" aria-hidden="true">
-          <ellipse cx="200" cy="60" rx="190" ry="34" stroke="currentColor" transform="rotate(-6 200 60)" />
-          <circle r="7" fill="currentColor"><animateMotion dur="14s" repeatCount="indefinite" path="M11 80a190 34 -6 1 0 378-40a190 34 -6 1 0 -378 40" /></circle>
-        </svg>
-      </div>
+  <div class="relative mx-auto max-w-6xl px-5 pt-20 font-serif" style={fondo && `background: url(${fondo}) center / cover`}>
+    <header class="flex flex-wrap items-end justify-between gap-6 border-b-4 border-double border-noche pb-4">
+      <a href="/arte" class="text-3xl font-semibold">max<span class="font-normal italic text-teja"> · estudio 3D</span></a>
+      <nav class="flex gap-7 sm:gap-10">
+        {menu.map((m) => (
+          <div>
+            <p class="text-lg [font-variant:small-caps]">{m.titulo}</p>
+            {m.enlaces.map(([t, h]) => <a href={h} class="block text-sm italic hover:text-teja">{t}</a>)}
+          </div>
+        ))}
+      </nav>
+    </header>
+    <div class="relative border-b border-noche pt-10 pb-6">
+      <p class="text-sm italic">Atlas estelar · animación y escenas en Blender</p>
+      <h1 class="text-[clamp(4rem,17vw,11rem)] leading-none">Port<i class="text-teja">folio</i></h1>
+      {adorno && <img src={adorno} alt="" class="pointer-events-none absolute -bottom-8 right-0 z-10 w-2/5 max-w-sm" />}
+      <svg viewBox="0 0 400 120" fill="none" class="pointer-events-none absolute -bottom-6 left-[20%] w-3/4 max-w-xl" aria-hidden="true">
+        <ellipse cx="200" cy="60" rx="190" ry="34" stroke="currentColor" stroke-dasharray="2 5" transform="rotate(-6 200 60)" />
+        <circle r="7" class="fill-teja"><animateMotion dur="14s" repeatCount="indefinite" path="M11 80a190 34 -6 1 0 378-40a190 34 -6 1 0 -378 40" /></circle>
+      </svg>
     </div>
   </div>
 
   <main id="obras" class="mx-auto max-w-6xl px-5 pt-5 font-serif">
     <div role="group" aria-label="Filtrar obras" class="flex flex-wrap gap-x-5 [font-variant:small-caps]">
-      {filtros.map(([v, t]) => <button type="button" data-filtro={v} aria-pressed={v === 'todo' ? 'true' : 'false'} class="cursor-pointer py-1 text-lg opacity-60 aria-pressed:text-brasa aria-pressed:opacity-100">{t}</button>)}
+      {filtros.map(([v, t]) => <button type="button" data-filtro={v} aria-pressed={v === 'todo' ? 'true' : 'false'} class="cursor-pointer py-1 text-lg opacity-60 aria-pressed:text-teja aria-pressed:underline aria-pressed:opacity-100">{t}</button>)}
     </div>
-    <div class="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((o) => (
-        <figure data-categoria={o.categoria}>
-          <button type="button" data-abrir={o.id} class="group block w-full cursor-zoom-in bg-crema p-1.5 shadow-xl transition hover:-translate-y-1 hover:-rotate-1">
+    <div id="lista" class="mt-8 grid gap-x-10 gap-y-14 md:grid-cols-2">
+      {items.map((o, i) => (
+        <figure data-categoria={o.categoria} class:list={[i === 0 && 'md:col-span-2 md:grid md:grid-cols-[2.4fr_1fr] md:items-end md:gap-10']}>
+          <button type="button" data-abrir={o.id} class="group block w-full cursor-zoom-in border border-noche bg-crema p-2 shadow-[10px_10px_0_rgb(11_7_32/.9)] transition hover:-translate-y-1">
             {o.animacion && esVideo(o.animacion)
-              ? <video src={o.animacion} poster={o.grande.src} muted loop autoplay playsinline class="aspect-4/3 w-full object-cover"></video>
+              ? <video src={o.animacion} poster={o.grande.src} muted loop autoplay playsinline class="aspect-video w-full object-cover"></video>
               : o.animacion
-                ? <img src={o.animacion} alt={o.titulo} loading="lazy" class="aspect-4/3 w-full object-cover" />
-                : <Image src={o.imagen} alt={o.titulo} width={720} class="aspect-4/3 w-full object-cover" />}
+                ? <img src={o.animacion} alt={o.titulo} loading="lazy" class="aspect-video w-full object-cover" />
+                : <Image src={o.imagen} alt={o.titulo} width={1000} class="aspect-video w-full object-cover" />}
           </button>
-          <figcaption class="mt-3 text-lg italic">{o.titulo} {o.anio && <span class="opacity-60">({o.anio})</span>}</figcaption>
+          <figcaption class="mt-6 md:mt-5">
+            <p class="text-sm italic text-teja">Lámina {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i] ?? i + 1}</p>
+            <h2 class:list={['italic leading-tight', i === 0 ? 'text-4xl' : 'text-2xl']}>{o.titulo}</h2>
+            <p class="mt-2">{o.descripcion}</p>
+            <dl class="mt-3 border-t border-noche/40 text-sm">
+              {[['Software', 'Blender'], ['Tipo', tipos[o.categoria]], ['Motor', o.motor], ['Año', o.anio]].filter(([, v]) => v).map(([k, v]) => (
+                <div class="flex justify-between border-b border-noche/40 py-1"><dt class="[font-variant:small-caps]">{k}</dt><dd class="italic">{v}</dd></div>
+              ))}
+            </dl>
+          </figcaption>
         </figure>
       ))}
     </div>

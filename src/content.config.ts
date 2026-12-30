@@ -28,6 +28,7 @@ const arte = defineCollection({
       imagen: image(),
       categoria: z.enum(['recreacion', 'original']),
       anio: z.number().optional(),
+      motor: z.string().optional(), // p. ej. Cycles o Eevee
       // ruta en /public a un .webm, .mp4, .webp animado o .gif
       animacion: z.string().optional(),
     }),
