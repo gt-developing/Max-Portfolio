@@ -15,6 +15,7 @@ const proyectos = defineCollection({
       demo: z.url().optional(),
       github: z.url().optional(),
       tags: z.array(z.string()),
+      en: z.object({ titulo: z.string(), resumen: z.string(), texto: z.array(z.string()).default([]) }),
     }),
 });
 
@@ -24,6 +25,7 @@ const arte = defineCollection({
     z.object({
       titulo: z.string(),
       descripcion: z.string(),
+      en: z.object({ titulo: z.string(), descripcion: z.string() }),
       orden: z.number(),
       imagen: image(),
       categoria: z.enum(['recreacion', 'original']),

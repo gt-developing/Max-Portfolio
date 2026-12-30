@@ -1,11 +1,11 @@
 ---
-interface Props { mundo: 'web' | 'art' }
-const { mundo } = Astro.props;
+interface Props { mundo: 'web' | 'art'; lang?: 'es' | 'en' }
+const { mundo, lang = 'es' } = Astro.props;
 ---
-<nav aria-label="Cambiar de mundo" class="fixed top-3 left-1/2 z-50 -translate-x-1/2">
+<nav aria-label={lang === 'en' ? 'Switch world' : 'Cambiar de mundo'} class="fixed top-3 left-1/2 z-50 -translate-x-1/2">
   <div class:list={['relative grid grid-cols-2 rounded-full border-2 p-1 shadow-lg', mundo === 'web' ? 'border-tinta bg-papel font-titulo text-sm' : 'border-noche bg-crema-papel font-serif italic text-base']}>
     <span transition:name="perilla" class:list={['absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-full', mundo === 'web' ? 'left-1 bg-cobalto' : 'left-1/2 bg-brasa']}></span>
-    <a href="/" aria-current={mundo === 'web' ? 'page' : undefined} class:list={['relative px-7 py-2 text-center', mundo === 'web' ? 'text-white' : 'text-noche']}>Web</a>
-    <a href="/arte" aria-current={mundo === 'art' ? 'page' : undefined} class:list={['relative px-7 py-2 text-center', mundo === 'art' ? 'text-noche' : 'text-tinta']}>Art</a>
+    <a href={lang === 'en' ? '/en' : '/'} aria-current={mundo === 'web' ? 'page' : undefined} class:list={['relative px-7 py-2 text-center', mundo === 'web' ? 'text-white' : 'text-noche']}>Web</a>
+    <a href={lang === 'en' ? '/en/arte' : '/arte'} aria-current={mundo === 'art' ? 'page' : undefined} class:list={['relative px-7 py-2 text-center', mundo === 'art' ? 'text-noche' : 'text-tinta']}>Art</a>
   </div>
 </nav>

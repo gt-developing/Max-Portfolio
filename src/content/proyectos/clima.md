@@ -7,6 +7,10 @@ imagen: ../../assets/proyectos/weatherpreview.webp
 demo: https://webappclimabygtdev.netlify.app
 github: https://github.com/gt-developing/Climaapp
 tags: [JavaScript, Sass]
+en:
+  titulo: "Weather App"
+  resumen: "Weather application."
+  texto: []
 ---
 
 

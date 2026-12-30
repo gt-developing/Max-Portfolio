@@ -1,27 +1,29 @@
 ---
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
-interface Props { proyecto: CollectionEntry<'proyectos'>; numero: number; grande?: boolean }
-const { numero, grande = false } = Astro.props;
-const { titulo, resumen, anio, imagen, demo, github, tags } = Astro.props.proyecto.data;
+interface Props { proyecto: CollectionEntry<'proyectos'>; numero: number; grande?: boolean; lang?: 'es' | 'en' }
+const { numero, grande = false, lang = 'es' } = Astro.props;
+const t = (es: string, en: string) => (lang === 'en' ? en : es);
+const { anio, imagen, demo, github, tags, en } = Astro.props.proyecto.data;
+const { titulo, resumen } = lang === 'en' ? en : Astro.props.proyecto.data;
 const { Content } = await render(Astro.props.proyecto);
 const n = String(numero).padStart(2, '0');
 ---
 <article class:list={['group flex flex-col rounded-3xl border-2 border-tinta p-4 transition hover:-translate-y-1 hover:shadow-[8px_8px_0_var(--color-cobalto)]', grande && 'md:col-span-2 md:grid md:grid-cols-2 md:gap-6']}>
   <div class="overflow-hidden rounded-2xl bg-cobalto">
     {imagen
-      ? <Image src={imagen} alt={`Vista previa de ${titulo}`} width={900} class="aspect-video h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+      ? <Image src={imagen} alt={`${t('Vista previa de', 'Preview of')} ${titulo}`} width={900} class="aspect-video h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
       : <div class="grid aspect-video h-full place-items-center font-titulo text-4xl font-extrabold text-papel">LSM</div>}
   </div>
   <div class="flex flex-1 flex-col gap-3 pt-4">
-    <p class="flex justify-between text-sm font-bold"><span class="rounded-full bg-cobalto px-3 py-0.5 text-white">Proyecto {n}</span>{anio && <span>{anio}</span>}</p>
+    <p class="flex justify-between text-sm font-bold"><span class="rounded-full bg-cobalto px-3 py-0.5 text-white">{t('Proyecto', 'Project')} {n}</span>{anio && <span>{anio}</span>}</p>
     <h3 class="font-titulo text-xl font-extrabold">{titulo}</h3>
     <p class="font-bold">{resumen}</p>
-    <div class="text-sm"><Content /></div>
+    <div class="space-y-2 text-sm">{lang === 'en' ? en.texto.map((p) => <p>{p}</p>) : <Content />}</div>
     <ul class="flex flex-wrap gap-2 text-xs font-bold">{tags.map((t) => <li class="rounded-full border border-tinta px-3 py-1">#{t}</li>)}</ul>
     <div class="mt-auto flex gap-3 font-bold">
-      {demo && <a href={demo} target="_blank" rel="noopener" class="underline decoration-cobalto decoration-4">Ver sitio ↗</a>}
-      {github && <a href={github} target="_blank" rel="noopener" class="underline decoration-cobalto decoration-4">Código ↗</a>}
+      {demo && <a href={demo} target="_blank" rel="noopener" class="underline decoration-cobalto decoration-4">{t('Ver sitio', 'Visit site')} ↗</a>}
+      {github && <a href={github} target="_blank" rel="noopener" class="underline decoration-cobalto decoration-4">{t('Código', 'Code')} ↗</a>}
     </div>
   </div>
 </article>

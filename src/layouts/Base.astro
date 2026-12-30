@@ -11,11 +11,13 @@ import '@fontsource/fraunces/600.css';
 import '../styles/global.css';
 import Interruptor from '../components/Interruptor.astro';
 
-interface Props { titulo: string; mundo: 'web' | 'art'; descripcion?: string }
-const { titulo, mundo, descripcion = 'Portfolio de Max: desarrollo web y animación 3D en Blender.' } = Astro.props;
+interface Props { titulo: string; mundo: 'web' | 'art'; descripcion?: string; lang?: 'es' | 'en' }
+const { titulo, mundo, lang = 'es', descripcion = lang === 'en' ? "Max's portfolio: web development and 3D animation in Blender." : 'Portfolio de Max: desarrollo web y animación 3D en Blender.' } = Astro.props;
+const t = (es: string, en: string) => (lang === 'en' ? en : es);
+const otro = lang === 'en' ? (mundo === 'art' ? '/arte' : '/') : mundo === 'art' ? '/en/arte' : '/en';
 ---
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,13 +27,14 @@ const { titulo, mundo, descripcion = 'Portfolio de Max: desarrollo web y animaci
     <ClientRouter />
   </head>
   <body data-mundo={mundo} class="overflow-x-clip">
-    <Interruptor mundo={mundo} />
+    <Interruptor mundo={mundo} lang={lang} />
+    <a href={otro} hreflang={t('en', 'es')} aria-label={t('View in English', 'Ver en español')} class:list={['fixed top-4 right-3 z-50 rounded-full border-2 px-2.5 py-1 text-sm font-bold shadow', mundo === 'web' ? 'border-tinta bg-papel text-tinta' : 'border-noche bg-crema-papel text-noche']}>{t('EN', 'ES')}</a>
     <slot />
     <footer id="contacto" class:list={['px-5 py-16 text-center', mundo === 'web' ? 'bg-tinta text-papel' : 'mx-auto mt-20 max-w-6xl border-t-4 border-double border-noche font-serif']}>
-      <h2 class:list={[mundo === 'web' ? 'font-titulo text-3xl font-extrabold' : 'font-serif text-3xl']}>{mundo === 'web' ? '¿Construimos algo?' : 'Contacto'}</h2>
+      <h2 class:list={[mundo === 'web' ? 'font-titulo text-3xl font-extrabold' : 'font-serif text-3xl']}>{mundo === 'web' ? t('¿Construimos algo?', 'Shall we build something?') : t('Contacto', 'Contact')}</h2>
       <div class="mt-6 flex flex-wrap justify-center gap-3 font-bold">
-        {[['Correo', 'mailto:balexismaximiliano@gmail.com'], ['GitHub', 'https://github.com/gt-developing'], ['Instagram', 'https://www.instagram.com/max_gtdev/']].map(([t, h]) => (
-          <a href={h} target="_blank" rel="noopener" class="rounded-full border-2 border-current px-5 py-2 hover:bg-current/10">{t}</a>
+        {[[t('Correo', 'Email'), 'mailto:balexismaximiliano@gmail.com'], ['GitHub', 'https://github.com/gt-developing'], ['Instagram', 'https://www.instagram.com/max_gtdev/']].map(([nombre, h]) => (
+          <a href={h} target="_blank" rel="noopener" class="rounded-full border-2 border-current px-5 py-2 hover:bg-current/10">{nombre}</a>
         ))}
       </div>
     </footer>
