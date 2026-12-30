@@ -46,6 +46,21 @@ const skills = ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Astro', 'Tailwi
         <span class="font-titulo text-2xl font-extrabold">Explorar mi trabajo artístico →</span>
       </a>
     </section>
+    <section class="grid gap-8 border-t border-tinta/30 py-12 md:grid-cols-[1.4fr_1fr]">
+      <div class="space-y-4 text-lg">
+        <h2 class="font-titulo text-3xl font-extrabold">Mi historia</h2>
+        <p>Desde chico desarrollo aplicaciones web y software. Empecé creando bots para servidores de Discord y llevo más de 6 años aprendiendo por mi cuenta.</p>
+        <p>Me enfoco en el frontend y en el diseño pensado para las personas. Me gusta crear sitios y mantenerme al día: aprovecho herramientas como la IA para agilizar mi trabajo.</p>
+      </div>
+      <div class="rounded-3xl border-2 border-tinta p-6">
+        <p class="inline-block rounded-full bg-cobalto px-3 py-1 text-sm font-bold text-white">Disponible para proyectos y trabajo remoto</p>
+        <h3 class="mt-4 font-titulo text-xl font-extrabold">Qué ofrezco</h3>
+        <ul class="mt-3 font-bold">
+          {['Sitios web', 'Aplicaciones', 'Rediseños'].map((t) => <li class="border-b border-tinta/30 py-2">{t}</li>)}
+        </ul>
+        <a href="mailto:balexismaximiliano@gmail.com" class="mt-5 inline-block rounded-full bg-tinta px-5 py-2 font-bold text-papel">Escríbeme →</a>
+      </div>
+    </section>
     <section id="proyectos">
       <h2 class="mb-6 font-titulo text-4xl font-extrabold">Proyectos</h2>
       <div class="grid gap-5 md:grid-cols-2">{proyectos.map((p, i) => <Proyecto proyecto={p} numero={i + 1} grande={i === 0} />)}</div>
