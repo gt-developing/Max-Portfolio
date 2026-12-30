@@ -26,7 +26,10 @@ const arte = defineCollection({
       descripcion: z.string(),
       orden: z.number(),
       imagen: image(),
-      video: z.string().optional(), // ruta a un .mp4 en /public
+      categoria: z.enum(['recreacion', 'original']),
+      anio: z.number().optional(),
+      // ruta en /public a un .webm, .mp4, .webp animado o .gif
+      animacion: z.string().optional(),
     }),
 });
 

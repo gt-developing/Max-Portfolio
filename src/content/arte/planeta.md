@@ -1,6 +1,7 @@
 ---
 titulo: Planeta lejano
 descripcion: Escena fotorrealista de un planeta visto a la distancia.
+categoria: original
 orden: 2
 imagen: ../../assets/arte/planeta.jpg
 ---

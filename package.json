@@ -12,6 +12,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/fraunces": "^6.0.2",
     "@fontsource/quicksand": "^6.0.1",
     "@fontsource/rock-salt": "^6.0.0",
     "@fontsource/unbounded": "^6.0.1",
